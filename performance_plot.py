@@ -55,7 +55,7 @@ plt.close()
 fig, axs = plt.subplots(1, 5, figsize=(15, 4))
 for i, (env, env_tag) in enumerate(zip(envs, env_tags)):
     ax = axs[i]
-    path_to_dwdi_results = os.getcwd() + f"/evaluation_of_policies/{env}/different-world-policy-performances.csv"
+    path_to_dwdi_results = os.getcwd() + f"/evaluation_of_policies/{env}/standard-policies.csv"
     path_to_swdi_results = os.getcwd() + f"/evaluation_of_policies/{env}/same-world-policy-performances.csv"
     path_to_dwsi_results = os.getcwd() + f"/evaluation_of_policies/{env}/different-world-same-init-policy-performances.csv"
     dwdi_results = pd.read_csv(path_to_dwdi_results)

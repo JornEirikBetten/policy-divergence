@@ -68,7 +68,7 @@ print("Randomness: ", trajectories.randomness.shape)
 trajectory_path = os.getcwd() + "/trajectories/" + env_name + "/" 
 if not os.path.exists(trajectory_path):
     os.makedirs(trajectory_path)
-with open(trajectory_path + "same-world-trajectories.pkl", "wb") as f:
+with open(trajectory_path + f"{num_initial_states}-trajectories.pkl", "wb") as f:
     pickle.dump(trajectories, f)
 # with open(os.getcwd() + "/trajectories/" + env_name + "/same-world-trajectories.pkl", "wb") as f:
 #     pickle.dump(trajectories, f)

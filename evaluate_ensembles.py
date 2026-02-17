@@ -55,8 +55,8 @@ def evaluate_ensemble(env_name, params_stacked):
     return mean, std 
 
 def load_policies(env_name):
-    path_to_policies = os.getcwd() + "/different-world-policies/" + env_name + "/"
-    path_to_evaluation_data = os.getcwd() + "/evaluation_of_policies/" + env_name + "/different-world-policy-performances.csv"
+    path_to_policies = os.getcwd() + "/standard/" + env_name + "/"
+    path_to_evaluation_data = os.getcwd() + "/evaluation_of_policies/" + env_name + "/standard-policies.csv"
     different_world_params_stacked, different_world_params_list, different_world_rewards = load_best_policies(path_to_policies, path_to_evaluation_data, 20)
     path_to_policies = os.getcwd() + "/same-world-policies/" + env_name + "/"
     path_to_evaluation_data = os.getcwd() + "/evaluation_of_policies/" + env_name + "/same-world-policy-performances.csv"
@@ -87,14 +87,14 @@ for env_name in env_names:
 import pandas as pd 
 
 # df = pd.DataFrame(results)
-save_path = os.getcwd() + "/evaluation_of_policies/mv_ensemble_results.csv"
+save_path = os.getcwd() + "/evaluation_of_policies/standard-mv_ensemble_results.csv"
 # df.to_csv(save_path, index=False)
 
-data = pd.read_csv(save_path)
-means = data["mean_rewards"].values
-stds = data["std_rewards"].values 
+#data = pd.read_csv(save_path)
+#means = data["mean_rewards"].values
+#stds = data["std_rewards"].values 
 performance_datas = {
-    "different-world": "different-world-policy-performances.csv",
+    "different-world": "standard-policies.csv",
     "same-world": "same-world-policy-performances.csv",
     "different-world-same-init": "different-world-same-init-policy-performances.csv",
 }
@@ -104,7 +104,7 @@ for i, env_name in enumerate(env_names):
     #jax.tree.map(lambda x: print(x.shape), different_world_params)
     mean_free, std_free = evaluate_ensemble(env_name, different_world_params)
     results["env_name"].append(env_name)
-    results["policy_type"].append("different-world")
+    results["policy_type"].append("standard")
     results["mean_rewards"].append(mean_free)
     results["std_rewards"].append(std_free)
     same_world_params = all_same_world_stacked_params[i]
